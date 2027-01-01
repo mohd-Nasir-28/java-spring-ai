@@ -5,25 +5,51 @@ spring:
   application:
     name: gen-ai-java-spring-ai
 
-app:
   ai:
-    provider: vertexai
+    model:
+      chat: ollama
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+
+    # Ollama - Local AI Model
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: mistral:7b
+          num-predict: 512
+          temperature: 0.7
+
+    # Groq - OpenAI Compatible Provider
     openai:
-      base-url: https://groq.com
-      api-key: ${GROKAI_API_KEY}
+      base-url: https://api.groq.com/openai
+      api-key: ${GROQ_API_KEY}
       chat:
         options:
           model: llama-3.3-70b-versatile
+
+    # Vertex AI - Gemini Provider
     vertex:
       ai:
         gemini:
-          project-id:
-          location:
+          project-id: ${VERTEX_PROJECT_ID}
+          location: ${VERTEX_LOCATION}
           chat:
             options:
-              model:
+              model: ${VERTEX_GEMINI_MODEL}
+
+# Custom provider selection
+app:
+  ai:
+    provider: ollama
+
 logging:
   level:
     root: INFO
-    com.gen.ai.java_springai: INFO
+    com.gen.ai.java_spring_ai: INFO
     org.springframework.ai: INFO
+

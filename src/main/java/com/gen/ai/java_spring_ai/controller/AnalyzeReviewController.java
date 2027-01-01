@@ -1,13 +1,21 @@
-package com.gen.ai.java_spring_ai;
+package com.gen.ai.java_spring_ai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.ChatClientResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/vertexai")
+@ConditionalOnProperty(
+        prefix = "app.ai",
+        name = "provider",
+        havingValue = "vertexai",
+        matchIfMissing = true
+)
 public class AnalyzeReviewController {
 
     private static final String SYSTEM_MESSAGE = """
@@ -19,7 +27,7 @@ public class AnalyzeReviewController {
 
     private final ChatClient chatClient;
 
-    public AnalyzeReviewController(ChatClient chatClient){
+    public AnalyzeReviewController(@Qualifier("vertexAIChatClient") ChatClient chatClient){
         this.chatClient = chatClient;
     }
 
